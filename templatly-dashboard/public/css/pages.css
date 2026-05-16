@@ -1,0 +1,101 @@
+/* ═══ GOOGLE TRENDS INTELLIGENCE PAGE STYLES ═══ */
+
+/* Rankings Grid */
+.gt-rankings-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px;
+}
+.gt-rank-card {
+  display: flex; align-items: center; gap: 14px; padding: 16px;
+  border-radius: var(--radius2); border: 1px solid var(--border);
+  background: var(--glass); transition: var(--transition); position: relative; overflow: hidden;
+}
+.gt-rank-card:hover { border-color: var(--border2); transform: translateY(-2px); box-shadow: 0 4px 20px rgba(0,0,0,.3) }
+.gt-rank-card::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+}
+.gt-rank-card.rank-up::before { background: var(--neon-green) }
+.gt-rank-card.rank-down::before { background: var(--neon-red) }
+.gt-rank-card.rank-stable::before { background: var(--neon-yellow) }
+.gt-rank-num {
+  width: 36px; height: 36px; border-radius: var(--radius2); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: .85rem; font-weight: 900;
+  background: rgba(0,240,255,.06); color: var(--neon-cyan); border: 1px solid rgba(0,240,255,.15);
+}
+.gt-rank-info { flex: 1; min-width: 0 }
+.gt-rank-name { font-size: .88rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.gt-rank-meta { font-size: .68rem; color: var(--text3); font-family: var(--font-mono); margin-top: 2px }
+.gt-rank-growth {
+  font-family: var(--font-display); font-size: .78rem; font-weight: 700;
+  padding: 4px 10px; border-radius: var(--radius); white-space: nowrap;
+}
+.gt-rank-growth.up { background: rgba(57,255,20,.08); color: var(--neon-green); border: 1px solid rgba(57,255,20,.2) }
+.gt-rank-growth.down { background: rgba(255,0,64,.08); color: var(--neon-red); border: 1px solid rgba(255,0,64,.2) }
+.gt-rank-growth.stable { background: rgba(255,215,0,.08); color: var(--neon-yellow); border: 1px solid rgba(255,215,0,.2) }
+.gt-rank-score {
+  text-align: right; min-width: 45px;
+}
+.gt-rank-score-val {
+  font-family: var(--font-display); font-size: 1.1rem; font-weight: 800;
+}
+.gt-rank-score-label { font-size: .55rem; color: var(--text3); font-family: var(--font-mono); letter-spacing: .5px }
+
+/* Predictions Grid */
+.gt-predictions-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px }
+.gt-pred-card {
+  padding: 18px; border-radius: var(--radius2); border: 1px solid var(--border);
+  background: var(--glass); transition: var(--transition); position: relative; overflow: hidden;
+}
+.gt-pred-card:hover { border-color: var(--border2); transform: translateY(-2px) }
+.gt-pred-card::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+}
+.gt-pred-card.pred-high::after { background: linear-gradient(90deg, var(--neon-green), transparent) }
+.gt-pred-card.pred-medium::after { background: linear-gradient(90deg, var(--neon-cyan), transparent) }
+.gt-pred-card.pred-declining::after { background: linear-gradient(90deg, var(--neon-red), transparent) }
+.gt-pred-card.pred-stable::after { background: linear-gradient(90deg, var(--neon-yellow), transparent) }
+.gt-pred-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px }
+.gt-pred-niche { font-family: var(--font-display); font-size: .78rem; font-weight: 700; letter-spacing: 1px }
+.gt-pred-conf {
+  font-family: var(--font-mono); font-size: .62rem; padding: 3px 8px;
+  border-radius: var(--radius); border: 1px solid var(--border); color: var(--text3);
+}
+.gt-pred-text { font-size: .8rem; color: var(--text2); line-height: 1.65 }
+.gt-pred-metrics { display: flex; gap: 12px; margin-top: 10px }
+.gt-pred-metric { font-size: .65rem; font-family: var(--font-mono); color: var(--text3) }
+.gt-pred-metric span { font-weight: 700 }
+
+/* Seasonal Grid */
+.gt-seasonal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px }
+.gt-season-card {
+  padding: 14px; border-radius: var(--radius2); border: 1px solid var(--border);
+  background: var(--glass); transition: var(--transition);
+}
+.gt-season-card:hover { border-color: var(--border2) }
+.gt-season-name { font-family: var(--font-display); font-size: .72rem; font-weight: 700; letter-spacing: 1px; color: var(--neon-cyan); margin-bottom: 8px }
+.gt-season-row { display: flex; justify-content: space-between; padding: 4px 0; font-size: .75rem }
+.gt-season-peak { color: var(--neon-green) }
+.gt-season-low { color: var(--neon-red) }
+.gt-season-bar {
+  height: 4px; border-radius: 2px; background: var(--bg4); margin-top: 8px; overflow: hidden;
+}
+.gt-season-fill { height: 100%; border-radius: 2px; transition: width .6s ease }
+
+/* AI Section */
+.gt-ai-section { border-color: rgba(0,240,255,.15) }
+.gt-ai-section::before { opacity: .5 }
+.gt-predictions-section { border-color: rgba(255,45,149,.1) }
+
+/* Intent cluster items */
+.gt-intent-cluster { margin-bottom: 14px }
+.gt-intent-label {
+  font-family: var(--font-display); font-size: .65rem; font-weight: 700;
+  letter-spacing: 1px; color: var(--neon-cyan); margin-bottom: 6px;
+}
+.gt-intent-tags { display: flex; flex-wrap: wrap; gap: 4px }
+.gt-intent-tag {
+  font-size: .68rem; padding: 3px 10px; border-radius: var(--radius);
+  background: var(--bg4); color: var(--text2); border: 1px solid var(--border);
+  font-family: var(--font-mono); transition: var(--transition);
+}
+.gt-intent-tag:hover { border-color: var(--neon-cyan); color: var(--neon-cyan) }

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WP ANALYZER // Template Market Intelligence</title>
+  <meta name="description" content="AI-powered WordPress template market intelligence. Real Google Trends, competitor analysis, and opportunity detection.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/cyberpunk.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="scan-line"></div>
+  <div class="grid-bg"></div>
+
+  <div id="sidebar-backdrop" class="sidebar-backdrop" onclick="toggleSidebar()"></div>
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="6" fill="url(#cg)"/>
+            <path d="M8 10h16M8 16h10M8 22h13" stroke="#0ff" stroke-width="2" stroke-linecap="round"/>
+            <defs><linearGradient id="cg" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#0a0a0a"/><stop offset="1" stop-color="#1a0030"/></linearGradient></defs>
+          </svg>
+        </div>
+        <span class="logo-text">WP ANALYZER</span>
+      </div>
+      <div class="system-status">
+        <span class="status-dot"></span>
+        <span class="status-text">TEMPLATE INTELLIGENCE</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section">INTELLIGENCE</div>
+      <a class="nav-item active" data-page="dashboard" href="#">
+        <span class="nav-icon">◈</span><span class="nav-label">Dashboard</span>
+      </a>
+      <a class="nav-item" data-page="google-trends" href="#">
+        <span class="nav-icon">◎</span><span class="nav-label">Google Trends</span>
+        <span class="badge badge-cyan" style="margin-left:auto;font-size:.55rem">NEW</span>
+      </a>
+      <a class="nav-item" data-page="trends" href="#">
+        <span class="nav-icon">◉</span><span class="nav-label">Market Trends</span>
+      </a>
+      <a class="nav-item" data-page="competitors" href="#">
+        <span class="nav-icon">◆</span><span class="nav-label">Competitors</span>
+      </a>
+      <a class="nav-item" data-page="opportunities" href="#">
+        <span class="nav-icon">◇</span><span class="nav-label">Opportunities</span>
+      </a>
+      <a class="nav-item" data-page="reports" href="#">
+        <span class="nav-icon">◫</span><span class="nav-label">Reports</span>
+      </a>
+
+      <div class="nav-section">DATA FEEDS</div>
+      <div class="data-source"><span class="ds-dot ds-active" id="ds-envato"></span>Envato Market</div>
+      <div class="data-source"><span class="ds-dot" id="ds-google"></span>Google Trends</div>
+      <div class="data-source"><span class="ds-dot" id="ds-reddit"></span>Community Buzz</div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="collect-btn" id="collect-btn" onclick="triggerCollection()">
+        <span class="collect-icon">⟳</span> REFRESH DATA
+      </button>
+      <div class="collect-status" id="collect-status"></div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="main-header">
+      <div class="header-left">
+        <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+        <h1 id="page-title" class="page-title">DASHBOARD</h1>
+        <span id="page-subtitle" class="page-subtitle">// WP TEMPLATE INTELLIGENCE</span>
+      </div>
+      <div class="header-right">
+        <div class="live-indicator"><span class="live-dot"></span>LIVE</div>
+        <div class="header-time" id="header-time"></div>
+      </div>
+    </header>
+
+    <div id="loading-screen" class="loading-screen">
+      <div class="loader-ring"></div>
+      <div class="loader-text">SCANNING TEMPLATE MARKET</div>
+      <div class="loader-sub" id="loader-sub">Connecting to data sources...</div>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+    </div>
+
+    <!-- ====== DASHBOARD ====== -->
+    <div id="page-dashboard" class="page active">
+      <div class="stats-row" id="stats-row"></div>
+      <div class="ai-banner" id="ai-banner">
+        <div class="ai-banner-icon">⟐</div>
+        <div class="ai-banner-content">
+          <div class="ai-banner-label">◈ AI RECOMMENDATION</div>
+          <p id="ai-banner-text">Analyzing WordPress template market...</p>
+        </div>
+        <button class="neon-btn-sm" onclick="refreshInsight()">NEXT</button>
+      </div>
+      <div class="grid-2">
+        <div class="cyber-card">
+          <div class="card-header"><h3>◎ TOP SELLING CATEGORIES</h3>
+            <select class="mini-select" onchange="switchCatChart(this.value)"><option value="bar">Bar</option><option value="donut">Donut</option></select>
+          </div>
+          <div class="chart-container"><canvas id="chart-categories" height="300"></canvas></div>
+        </div>
+        <div class="cyber-card">
+          <div class="card-header"><h3>◈ FASTEST GROWING NICHES</h3></div>
+          <div class="chart-container"><canvas id="chart-demand" height="300"></canvas></div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="cyber-card">
+          <div class="card-header"><h3>⬡ HIGH DEMAND OPPORTUNITIES</h3></div>
+          <div id="opportunity-list" class="opp-list"></div>
+        </div>
+        <div class="cyber-card">
+          <div class="card-header"><h3>◉ TRENDING TEMPLATES</h3></div>
+          <div id="trending-list" class="trend-list"></div>
+        </div>
+      </div>
+      <div class="cyber-card">
+        <div class="card-header"><h3>◇ AI INSIGHTS — WHAT TO BUILD NEXT</h3></div>
+        <div id="insights-grid" class="insights-grid"></div>
+      </div>
+    </div>
+
+    <!-- ====== GOOGLE TRENDS INTELLIGENCE ====== -->
+    <div id="page-google-trends" class="page">
+
+      <!-- Overview Stats -->
+      <div class="stats-row" id="gt-stats"></div>
+
+      <!-- AI Trend Insights -->
+      <div class="cyber-card gt-ai-section">
+        <div class="card-header"><h3>⟐ AI TREND INSIGHTS</h3><span class="badge badge-cyan">AI-POWERED</span></div>
+        <div id="gt-ai-insights" class="insights-grid"></div>
+      </div>
+
+      <!-- Section 1: Monthly Search Demand -->
+      <div class="cyber-card">
+        <div class="card-header"><h3>◎ MONTHLY SEARCH DEMAND OVERVIEW</h3></div>
+        <div class="chart-container"><canvas id="gt-chart-demand" height="350"></canvas></div>
+      </div>
+
+      <!-- Section 2: Top Trending Categories -->
+      <div class="cyber-card">
+        <div class="card-header"><h3>◈ TOP TRENDING CATEGORIES — RANKINGS</h3></div>
+        <div id="gt-rankings" class="gt-rankings-grid"></div>
+      </div>
+
+      <!-- Section 3: Search Intent -->
+      <div class="grid-2">
+        <div class="cyber-card">
+          <div class="card-header"><h3>◉ RISING SEARCHES</h3></div>
+          <div id="gt-rising" class="data-list"></div>
+        </div>
+        <div class="cyber-card">
+          <div class="card-header"><h3>⬡ SEARCH INTENT CLUSTERS</h3></div>
+          <div id="gt-intent" class="data-list"></div>
+        </div>
+      </div>
+
+      <!-- Section 4: Future Predictions -->
+      <div class="cyber-card gt-predictions-section">
+        <div class="card-header"><h3>◇ FUTURE OPPORTUNITY PREDICTIONS</h3><span class="badge badge-pink">AI FORECAST</span></div>
+        <div id="gt-predictions" class="gt-predictions-grid"></div>
+      </div>
+
+      <!-- Section 5: Keyword Comparison -->
+      <div class="cyber-card">
+        <div class="card-header"><h3>◎ KEYWORD DEMAND COMPARISON</h3></div>
+        <div class="chart-container"><canvas id="gt-chart-compare" height="350"></canvas></div>
+      </div>
+
+      <!-- Section 6: Seasonal Patterns -->
+      <div class="cyber-card">
+        <div class="card-header"><h3>◈ SEASONAL TREND PATTERNS</h3></div>
+        <div id="gt-seasonal" class="gt-seasonal-grid"></div>
+      </div>
+
+    </div>
+
+    <!-- ====== MARKET TRENDS ====== -->
+    <div id="page-trends" class="page">
+      <div class="stats-row" id="trends-stats"></div>
+      <div class="cyber-card">
+        <div class="card-header"><h3>◎ SEARCH DEMAND — TEMPLATE KEYWORDS</h3></div>
+        <div class="chart-container"><canvas id="chart-google-trends" height="320"></canvas></div>
+      </div>
+      <div class="grid-2">
+        <div class="cyber-card">
+          <div class="card-header"><h3>◈ RISING SEARCHES</h3></div>
+          <div id="rising-searches" class="data-list"></div>
+        </div>
+        <div class="cyber-card">
+          <div class="card-header"><h3>◉ CATEGORY DEMAND SCORES</h3></div>
+          <div class="chart-container"><canvas id="chart-heatmap" height="300"></canvas></div>
+        </div>
+      </div>
+      <div class="cyber-card">
+        <div class="card-header"><h3>⬡ NICHE ANALYSIS TABLE</h3></div>
+        <div class="table-wrap">
+          <table class="data-table"><thead><tr><th>CATEGORY</th><th>DEMAND</th><th>COMPETITION</th><th>TRENDING %</th><th>AVG PRICE</th><th>OPPORTUNITY</th></tr></thead>
+            <tbody id="niche-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== COMPETITORS ====== -->
+    <div id="page-competitors" class="page">
+      <div class="stats-row" id="comp-stats"></div>
+      <div id="competitor-cards" class="comp-grid"></div>
+      <div class="grid-2">
+        <div class="cyber-card">
+          <div class="card-header"><h3>◎ PRICING BY CATEGORY</h3></div>
+          <div class="chart-container"><canvas id="chart-pricing" height="300"></canvas></div>
+        </div>
+        <div class="cyber-card">
+          <div class="card-header"><h3>◈ COMMUNITY DISCUSSIONS</h3></div>
+          <div id="reddit-posts" class="data-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== OPPORTUNITIES ====== -->
+    <div id="page-opportunities" class="page">
+      <div class="opp-header">
+        <h2>◇ WHAT SHOULD WE BUILD NEXT?</h2>
+        <p>AI-scored opportunities from Envato sales, Google search demand & community buzz</p>
+      </div>
+      <div id="opp-radar-cards" class="opp-radar-grid"></div>
+      <div class="cyber-card">
+        <div class="card-header"><h3>◎ OPPORTUNITY BREAKDOWN</h3></div>
+        <div class="chart-container"><canvas id="chart-opp-radar" height="350"></canvas></div>
+      </div>
+      <div class="cyber-card">
+        <div class="card-header"><h3>◈ AI RECOMMENDATIONS</h3></div>
+        <div id="ai-reco-list" class="reco-list"></div>
+      </div>
+    </div>
+
+    <!-- ====== REPORTS ====== -->
+    <div id="page-reports" class="page">
+      <div class="stats-row" id="report-stats"></div>
+      <div class="grid-2">
+        <div class="cyber-card">
+          <div class="card-header"><h3>◎ CATEGORY DEMAND COMPARISON</h3></div>
+          <div class="chart-container"><canvas id="chart-niche-compare" height="300"></canvas></div>
+        </div>
+        <div class="cyber-card">
+          <div class="card-header"><h3>◈ SALES PERFORMANCE</h3></div>
+          <div class="chart-container"><canvas id="chart-sales" height="300"></canvas></div>
+        </div>
+      </div>
+      <div class="cyber-card">
+        <div class="card-header"><h3>◫ DATA COLLECTION LOG</h3>
+          <button class="neon-btn-sm" onclick="triggerCollection()">⟳ REFRESH ALL</button>
+        </div>
+        <div id="collection-log" class="data-list"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
